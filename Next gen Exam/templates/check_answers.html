@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Next Gen Exam</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Next Gen Exam</h2>
+                <span style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.5rem;">Admin Portal</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="{{ url_for('admin_dashboard') }}" ><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('prepare_paper') }}"><i class="fas fa-file-alt"></i> Prepare Question Paper</a></li>
+                <li><a href="{{ url_for('upload_material') }}"><i class="fas fa-upload"></i> Upload Prep Material</a></li>
+                <li><a href="{{ url_for('check_answers') }}" class="active"><i class="fas fa-check-square"></i> Check & Score Answers</a></li>
+                <li><a href="{{ url_for('manage_students') }}"><i class="fas fa-users"></i> Manage Students</a></li>
+            </ul>
+            
+            <div class="logout-container">
+                <a href="{{ url_for('logout') }}" class="btn btn-danger logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="topbar">
+                <h1>Check & Score Answers</h1>
+                <div class="user-info">
+                    <span style="font-weight: 600;">{{ username }}</span>
+                    <div class="avatar"><i class="fas fa-user-circle"></i></div>
+                </div>
+            </div>
+            <div class="card" style="min-height: 400px;">
+                <h2>Check & Score Answers</h2>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Review student submissions, evaluate subjective answers.</p>
+                
+<div style="margin-top: 2rem; overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="border-bottom: 1px solid var(--surface-border);">
+                <th style="padding: 1rem;">Student Name</th>
+                <th style="padding: 1rem;">Subject</th>
+                <th style="padding: 1rem;">Submitted At</th>
+                <th style="padding: 1rem;">Status</th>
+                <th style="padding: 1rem;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ans in answers %}
+            <tr style="border-bottom: 1px solid var(--surface-border);">
+                <td style="padding: 1rem;">{{ ans.name }}</td>
+                <td style="padding: 1rem;">{{ ans.subject }}</td>
+                <td style="padding: 1rem;">{{ ans.time }}</td>
+                
+                {% if ans.score is none %}
+                <td id="{{ ans.id }}-status" style="padding: 1rem; color: #f59e0b; font-weight: 600;">Pending Score</td>
+                <td style="padding: 1rem;">
+                    <button onclick="updateScore('{{ ans.id }}', '{{ ans.name }}', '')" class="btn" style="padding: 0.5rem 1rem; font-size: 0.85rem; width: auto; border: 0; cursor: pointer;">Score</button>
+                </td>
+                {% else %}
+                <td id="{{ ans.id }}-status" style="padding: 1rem; color: #10b981; font-weight: 600;">Scored ({{ ans.score }}/100)</td>
+                <td style="padding: 1rem;">
+                    <button onclick="updateScore('{{ ans.id }}', '{{ ans.name }}', '{{ ans.score }}')" class="btn" style="padding: 0.5rem 1rem; background: var(--surface); border: 1px solid var(--surface-border); color: var(--text-primary); font-size: 0.85rem; width: auto; cursor: pointer;">Edit Score</button>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <script>
+    function updateScore(studentId, studentName, currentScore) {
+        let msg = currentScore ? 'Update score out of 100 for ' + studentName + ':' : 'Enter score out of 100 for ' + studentName + ':';
+        let s = prompt(msg, currentScore);
+        
+        if (s !== null && s.trim() !== '') {
+            // Send to backend
+            fetch('/update_score', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ student_id: studentId, score: s })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if(data.status === 'success') {
+                    window.location.reload(); // Reload immediately so it securely visually reflects the new server state
+                } else {
+                    alert('Error saving score.');
+                }
+            });
+        }
+    }
+    </script>
+</div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

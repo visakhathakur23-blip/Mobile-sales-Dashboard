@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Next Gen Exam</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Next Gen Exam</h2>
+                <span style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.5rem;">Admin Portal</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="{{ url_for('admin_dashboard') }}" ><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('prepare_paper') }}"><i class="fas fa-file-alt"></i> Prepare Question Paper</a></li>
+                <li><a href="{{ url_for('upload_material') }}"><i class="fas fa-upload"></i> Upload Prep Material</a></li>
+                <li><a href="{{ url_for('check_answers') }}"><i class="fas fa-check-square"></i> Check & Score Answers</a></li>
+                <li><a href="{{ url_for('manage_students') }}" class="active"><i class="fas fa-users"></i> Manage Students</a></li>
+            </ul>
+            
+            <div class="logout-container">
+                <a href="{{ url_for('logout') }}" class="btn btn-danger logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+        <div class="topbar">
+            <h1>Manage Students</h1>
+            <div class="user-info">
+                <span style="font-weight: 600;">{{ username }}</span>
+                <div class="avatar"><i class="fas fa-user-circle"></i></div>
+            </div>
+        </div>
+        <div class="card" style="min-height: 400px;">
+            <h2>Manage Students</h2>
+            <p style="margin-top: 1rem; margin-bottom: 2rem; color: var(--text-secondary);">Add, remove, and manage student accounts and access.</p>
+            
+            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                <input type="text" placeholder="Search students by name or ID..." style="flex-grow: 1; padding: 0.85rem 1rem; background: var(--input-bg); border: 1px solid var(--surface-border); border-radius: 0.5rem; color: var(--text-primary);">
+                <button onclick="addStudent()" class="btn" style="width: auto;"><i class="fas fa-plus"></i> Add Student</button>
+            </div>
+            
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid var(--surface-border);">
+                            <th style="padding: 1rem;">ID</th>
+                            <th style="padding: 1rem;">Student Name</th>
+                            <th style="padding: 1rem;">Email Username</th>
+                            <th style="padding: 1rem;">Status</th>
+                            <th style="padding: 1rem;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for st in students %}
+                        <tr style="border-bottom: 1px solid var(--surface-border);">
+                            <td style="padding: 1rem;">#{{ st.id }}</td>
+                            <td style="padding: 1rem;">{{ st.name }}</td>
+                            <td style="padding: 1rem;">{{ st.email }}</td>
+                            <td style="padding: 1rem; color: {% if st.status == 'Active' %}#10b981{% else %}#f59e0b{% endif %}; font-weight: 600;">{{ st.status }}</td>
+                            <td style="padding: 1rem;">
+                                <a href="javascript:void(0)" onclick="editStudent('{{ st.id }}', '{{ st.name }}', '{{ st.status }}')" style="color: #3b82f6; margin-right: 1rem;"><i class="fas fa-edit"></i></a>
+                                <a href="javascript:void(0)" onclick="deleteStudent('{{ st.id }}')" style="color: #ef4444;"><i class="fas fa-trash"></i></a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <script>
+            function addStudent() {
+                let name = prompt("Enter student's full name:");
+                if(!name) return;
+                let email = prompt("Enter student's email/username:");
+                if(!email) return;
+                let s_id = "ST-" + Math.floor(1000 + Math.random() * 9000);
+                
+                fetch('/api/add_student', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({id: s_id, name: name, email: email, status: "Active"})
+                }).then(() => window.location.reload());
+            }
+
+            function editStudent(id, oldName, oldStatus) {
+                let newName = prompt("Edit student's name:", oldName);
+                if(newName === null) return;
+                let newStatus = prompt("Edit status (Active/Suspended):", oldStatus);
+                if(newStatus === null) return;
+                
+                fetch('/api/edit_student', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({id: id, name: newName, status: newStatus})
+                }).then(() => window.location.reload());
+            }
+
+            function deleteStudent(id) {
+                if(confirm("Are you sure you want to permanently delete student #" + id + "?")) {
+                    fetch('/api/delete_student', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({id: id})
+                    }).then(() => window.location.reload());
+                }
+            }
+            </script>
+</div>
+        </div>
+    </main>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

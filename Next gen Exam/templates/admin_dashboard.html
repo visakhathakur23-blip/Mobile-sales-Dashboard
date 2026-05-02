@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Next Gen Exam</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Next Gen Exam</h2>
+                <span style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.5rem;">Admin Portal</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="{{ url_for('admin_dashboard') }}" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('prepare_paper') }}"><i class="fas fa-file-alt"></i> Prepare Question Paper</a></li>
+                <li><a href="{{ url_for('upload_material') }}"><i class="fas fa-upload"></i> Upload Prep Material</a></li>
+                <li><a href="{{ url_for('check_answers') }}"><i class="fas fa-check-square"></i> Check & Score Answers</a></li>
+                <li><a href="{{ url_for('manage_students') }}"><i class="fas fa-users"></i> Manage Students</a></li>
+            </ul>
+            
+            <div class="logout-container">
+                <a href="{{ url_for('logout') }}" class="btn btn-danger logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="topbar">
+                <h1>Admin Dashboard</h1>
+                <div class="user-info">
+                    <span style="font-weight: 600;">{{ username }}</span>
+                    <div class="avatar"><i class="fas fa-user-shield"></i></div>
+                </div>
+            </div>
+            
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon"><i class="fas fa-file-signature"></i></div>
+                        <h3>Prepare Question Paper</h3>
+                    </div>
+                    <p>Create and manage question papers for upcoming examinations. Support for MCQs, subjective and objective questions.</p>
+                    <a href="{{ url_for('prepare_paper') }}" class="btn">Create Paper</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <h3>Upload Material</h3>
+                    </div>
+                    <p>Upload study notes, previous year question papers, and sample documents for student preparation.</p>
+                    <a href="{{ url_for('upload_material') }}" class="btn">Upload Files</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon"><i class="fas fa-clipboard-check"></i></div>
+                        <h3>Score Answer Sheets</h3>
+                    </div>
+                    <p>Review student submissions, evaluate subjective answers, and publish final scores efficiently.</p>
+                    <a href="{{ url_for('check_answers') }}" class="btn">Grade Students</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

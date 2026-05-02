@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Next Gen Exam</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Next Gen Exam</h2>
+                <span style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.5rem;">Student Portal</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="{{ url_for('student_dashboard') }}" ><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('question_paper') }}"><i class="fas fa-book-open"></i> Question Papers</a></li>
+                <li><a href="{{ url_for('preparation') }}" class="active"><i class="fas fa-layer-group"></i> Preparation & Notes</a></li>
+                <li><a href="{{ url_for('exam_result') }}"><i class="fas fa-chart-line"></i> Exam Results</a></li>
+                <li><a href="{{ url_for('upcoming_exams') }}"><i class="fas fa-calendar-alt"></i> Timetable & Upcoming</a></li>
+            </ul>
+            
+            <div class="logout-container">
+                <a href="{{ url_for('logout') }}" class="btn btn-danger logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="topbar">
+                <h1>Preparation Materials</h1>
+                <div class="user-info">
+                    <span style="font-weight: 600;">{{ username }}</span>
+                    <div class="avatar"><i class="fas fa-user-circle"></i></div>
+                </div>
+            </div>
+            <div class="card" style="min-height: 400px;">
+                <h2>Preparation Materials</h2>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Access sample papers, short notes, practice problems.</p>
+                
+<div style="margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+    <div style="padding: 1.5rem; border: 1px solid var(--surface-border); border-radius: 1rem; background: rgba(255,255,255,0.02);">
+        <h4><i class="fas fa-file-pdf" style="color: #ef4444; margin-right: 0.5rem;"></i> Sample Papers</h4>
+        <ul style="margin-top: 1rem; list-style: none; line-height: 2;">
+            <li><a href="#" style="color: #818cf8; text-decoration: none;">CS 101 Sample Paper 2026</a></li>
+            <li><a href="#" style="color: #818cf8; text-decoration: none;">Math 202 Sample Paper</a></li>
+        </ul>
+    </div>
+    <div style="padding: 1.5rem; border: 1px solid var(--surface-border); border-radius: 1rem; background: rgba(255,255,255,0.02);">
+        <h4><i class="fas fa-history" style="color: #f59e0b; margin-right: 0.5rem;"></i> Last Year Papers</h4>
+        <ul style="margin-top: 1rem; list-style: none; line-height: 2;">
+            <li><a href="#" style="color: #818cf8; text-decoration: none;">2025 Full Final Exam</a></li>
+            <li><a href="#" style="color: #818cf8; text-decoration: none;">2024 Midterm Exam</a></li>
+        </ul>
+    </div>
+    <div style="padding: 1.5rem; border: 1px solid var(--surface-border); border-radius: 1rem; background: rgba(255,255,255,0.02);">
+        <h4><i class="fas fa-bolt" style="color: #10b981; margin-right: 0.5rem;"></i> Last Minute Notes</h4>
+        <ul style="margin-top: 1rem; list-style: none; line-height: 2;">
+            <li><a href="#" style="color: #818cf8; text-decoration: none;">DBMS Quick Revision Outline</a></li>
+            <li><a href="#" style="color: #818cf8; text-decoration: none;">Data Structures Cheat Sheet</a></li>
+        </ul>
+    </div>
+    <div style="padding: 1.5rem; border: 1px solid var(--surface-border); border-radius: 1rem; background: rgba(255,255,255,0.02);">
+        <h4><i class="fas fa-laptop-code" style="color: #8b5cf6; margin-right: 0.5rem;"></i> Practice Problems</h4>
+        <ul style="margin-top: 1rem; list-style: none; line-height: 2;">
+            <li><a href="#" style="color: #818cf8; text-decoration: none;">Algorithms Drill Set 1</a></li>
+            <li><a href="#" style="color: #818cf8; text-decoration: none;">Calculus Drill Set 2</a></li>
+        </ul>
+    </div>
+</div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

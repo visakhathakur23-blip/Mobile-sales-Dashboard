@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Next Gen Exam</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Next Gen Exam</h2>
+                <span style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.5rem;">Student Portal</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="{{ url_for('student_dashboard') }}" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('question_paper') }}"><i class="fas fa-book-open"></i> Question Papers</a></li>
+                <li><a href="{{ url_for('preparation') }}"><i class="fas fa-layer-group"></i> Preparation & Notes</a></li>
+                <li><a href="{{ url_for('exam_result') }}"><i class="fas fa-chart-line"></i> Exam Results</a></li>
+                <li><a href="{{ url_for('upcoming_exams') }}"><i class="fas fa-calendar-alt"></i> Timetable & Upcoming</a></li>
+            </ul>
+            
+            <div class="logout-container">
+                <a href="{{ url_for('logout') }}" class="btn btn-danger logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="topbar">
+                <h1>Student Dashboard</h1>
+                <div class="user-info">
+                    <span style="font-weight: 600;">{{ username }}</span>
+                    <div class="avatar"><i class="fas fa-user-graduate"></i></div>
+                </div>
+            </div>
+            
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon"><i class="fas fa-pen-alt"></i></div>
+                        <h3>Active Question Paper</h3>
+                    </div>
+                    <p>Access your currently active question papers and begin scheduled examinations.</p>
+                    <a href="{{ url_for('question_paper') }}" class="btn">Take Exam</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon"><i class="fas fa-book"></i></div>
+                        <h3>Preparation Materials</h3>
+                    </div>
+                    <p>Access sample papers, last year's question papers, final minute short notes, and practice problems.</p>
+                    <a href="{{ url_for('preparation') }}" class="btn">Start Prep</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon"><i class="fas fa-tasks"></i></div>
+                        <h3>Exam Results</h3>
+                    </div>
+                    <p>View your subject-wise scores along with your total score for completed examinations.</p>
+                    <a href="{{ url_for('exam_result') }}" class="btn">View Results</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon"><i class="fas fa-clock"></i></div>
+                        <h3>Upcoming & Timetable</h3>
+                    </div>
+                    <p>Check schedule for upcoming examinations and detailed exam timetables.</p>
+                    <a href="{{ url_for('upcoming_exams') }}" class="btn">View Schedule</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
